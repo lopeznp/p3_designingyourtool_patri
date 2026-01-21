@@ -1,0 +1,171 @@
+/* --- CONFIGURACIÓN GENERAL --- */
+* { box-sizing: border-box; }
+
+body {
+    margin: 0; padding: 0; height: 100vh;
+    font-family: 'Outfit', sans-serif;
+    background-color: #ffffff; color: #000;
+    overflow: hidden; 
+}
+
+main { display: flex; height: 100%; }
+
+/* --- SIDEBAR --- */
+#sidebar {
+    width: 340px;
+    background-color: #ffffff;
+    border-right: 1px solid #e5e5e5;
+    padding: 30px 25px;
+    overflow-y: auto;
+    display: flex; flex-direction: column; gap: 15px;
+}
+
+/* --- CABECERA (ESTILO PUNK) --- */
+header {
+    margin-bottom: 25px; padding-bottom: 20px;
+    border-bottom: 2px solid #000; text-align: center;
+}
+h1 {
+    font-family: 'Special Elite', cursive; 
+    font-weight: 400; 
+    font-size: 3rem;
+    margin: 0; 
+    line-height: 1; 
+    letter-spacing: 0px; 
+    color: #000;
+}
+.punk-subtitle {
+    margin: 10px 0 0 0;
+    font-family: 'Outfit', sans-serif; font-weight: 700; 
+    font-size: 0.7rem; 
+    letter-spacing: 1px; 
+    text-transform: uppercase; color: #000;
+}
+
+/* --- DESPLEGABLES --- */
+details { margin-bottom: 5px; border-bottom: 1px solid #f0f0f0; }
+
+summary {
+    cursor: pointer; padding: 15px 0;
+    font-family: 'Special Elite', cursive; 
+    font-size: 1.1rem;
+    text-transform: uppercase; list-style: none;
+    color: #000; display: flex;
+    justify-content: space-between; align-items: center;
+}
+
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font-family: 'Outfit', sans-serif; font-weight: 300; font-size: 1.2rem; }
+details[open] summary::after { content: "-"; }
+
+/* --- PANELES DE CONTROL --- */
+.control-panel {
+    padding: 5px 0 20px 0; display: flex;
+    flex-direction: column; gap: 15px;
+    font-weight: 300; font-size: 0.9rem;
+}
+.row { display: flex; gap: 15px; }
+.spacer { height: 10px; }
+
+.soft-split {
+    border: none; border-top: 1px solid #eee; margin: 5px 0; width: 100%;
+}
+
+/* --- INPUTS --- */
+input[type="number"], input[type="text"], select {
+    width: 100%; padding: 8px 0; border: none;
+    border-bottom: 1px solid #000;
+    font-family: 'Outfit', sans-serif; outline: none;
+    background: transparent; font-size: 0.9rem;
+    text-align: center; 
+}
+input[type="text"], select { text-align: left; }
+
+input[type="color"] {
+    border: none; width: 25px; height: 25px;
+    background: none; cursor: pointer; padding: 0;
+}
+label {
+    display: flex; justify-content: space-between;
+    align-items: center; color: #333;
+}
+.row-label { justify-content: flex-start; gap: 15px; }
+
+input[type=range] {
+    width: 100%; accent-color: #000;
+    height: 2px; margin-top: 5px; cursor: grab;
+}
+
+/* --- BOTONES --- */
+button {
+    font-family: 'Outfit', sans-serif; cursor: pointer;
+    padding: 14px; text-transform: uppercase;
+    font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 1px; transition: 0.2s; border: none;
+}
+.btn-black { 
+    background: #000; 
+    color: #fff; 
+    border: 1px solid #000;
+}
+.btn-black:hover { 
+    background: #ffffff; 
+    color: #000000;      
+    border: 1px solid #000; 
+}
+
+.btn-simple {
+    background: transparent; color: #888;
+    border: 1px solid #ddd; font-weight: 400;
+}
+.btn-simple:hover { border-color: #000; color: #000; }
+
+/* Botón 'Volver a coser' */
+.btn-sew {
+    background: #f9f9f9;
+    color: #000;
+    border: 2px dashed #000; 
+    text-transform: none; 
+    padding: 10px; 
+    font-size: 0.75rem; 
+    font-weight: 400; 
+}
+.btn-sew:hover {
+    background: #000;
+    color: #fff;
+    border-style: solid;
+}
+
+/* --- ZONA RANDOM (CHECKBOXES) --- */
+.random-zone {
+    display: flex; flex-direction: column;
+    gap: 15px; margin-top: 10px;
+}
+.checkbox-group-vertical {
+    display: flex; 
+    flex-direction: column; 
+    gap: 10px;
+    align-items: center; 
+}
+
+.lock-label {
+    justify-content: center; 
+    gap: 10px;
+    font-size: 0.85rem;
+    color: #444;
+    cursor: pointer;
+    width: 100%;
+}
+.lock-label input[type="checkbox"] {
+    accent-color: #000; 
+    cursor: pointer;
+}
+
+/* --- LIENZO --- */
+#canvasWrapper {
+    flex-grow: 1; background-color: #ffffff;
+    display: flex; justify-content: center; align-items: center;
+}
+canvas {
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08); border: 1px solid #eee;
+}

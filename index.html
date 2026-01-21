@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Tartan</title>
+    
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700&family=Special+Elite&display=swap" rel="stylesheet">
+
+    <script src="libraries/p5.min.js"></script>
+    <script src="libraries/p5.sound.min.js"></script>
+</head>
+<body>
+
+    <main>
+        
+        <aside id="sidebar">
+            
+            <header>
+                <h1>Random Tartan</h1>
+                <p class="punk-subtitle">Destroy the grid. Make your own.</p>
+            </header>
+
+            <details open>
+                <summary>01. Base</summary>
+                <div class="control-panel">
+                    <div class="row">
+                        <label>Ancho <input type="number" id="canvasWidth" value="600"></label>
+                        <label>Alto <input type="number" id="canvasHeight" value="600"></label>
+                    </div>
+                    <button id="btnResize" class="btn-simple">Aplicar Medidas</button>
+                    
+                    <div class="spacer"></div>
+
+                    <label class="row-label">
+                        Color de Fondo
+                        <input type="color" id="bgColor" value="#ffffff">
+                    </label>
+
+                    <div class="spacer"></div>
+
+                    <div class="random-zone">
+                        <button id="btnGenerate" class="btn-black">RANDOM TARTAN</button>
+                        
+                        <div class="checkbox-group-vertical">
+                            <label class="lock-label">
+                                <input type="checkbox" id="lockStructure"> 
+                                Me gustan los hilos 🔒
+                            </label>
+                            
+                            <label class="lock-label">
+                                <input type="checkbox" id="lockColors"> 
+                                Me gusta el color de los hilos 🔒
+                            </label>
+                            
+                            <label class="lock-label">
+                                <input type="checkbox" id="lockBg"> 
+                                Me gusta el color del fondo 🔒
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </details>
+
+            <details>
+                <summary>02. Hilos Horizontales</summary>
+                <div class="control-panel">
+                    
+                    <label class="row-label">
+                        <input type="checkbox" id="checkHorizontal" checked> 
+                        <strong>Visibilidad</strong>
+                    </label>
+                    
+                    <label class="row-label">
+                        <input type="checkbox" id="hEdit"> 
+                        <strong>Editar posición</strong>
+                    </label>
+
+                    <hr class="soft-split">
+                    
+                    <label class="row-label">
+                        Color
+                        <input type="color" id="hColor" value="#0000ff">
+                    </label>
+
+                    <label>
+                        Densidad
+                        <input type="range" id="hDensity" min="2" max="50" value="10">
+                    </label>
+                    <label>
+                        Grosor
+                        <input type="range" id="hStroke" min="1" max="100" value="20">
+                    </label>
+                    <label>
+                        Opacidad
+                        <input type="range" id="hAlpha" min="0" max="255" value="150">
+                    </label>
+
+                    <div class="spacer"></div>
+                    <button id="btnResewH" class="btn-sew">Volver a coser</button>
+                </div>
+            </details>
+
+            <details>
+                <summary>03. Hilos Verticales</summary>
+                <div class="control-panel">
+                    
+                    <label class="row-label">
+                        <input type="checkbox" id="checkVertical" checked> 
+                        <strong>Visibilidad</strong>
+                    </label>
+
+                    <label class="row-label">
+                        <input type="checkbox" id="vEdit"> 
+                        <strong>Editar posición</strong>
+                    </label>
+
+                    <hr class="soft-split">
+
+                    <label class="row-label">
+                        Color
+                        <input type="color" id="vColor" value="#ff0000">
+                    </label>
+
+                    <label>
+                        Densidad
+                        <input type="range" id="vDensity" min="2" max="50" value="10">
+                    </label>
+                    <label>
+                        Grosor
+                        <input type="range" id="vStroke" min="1" max="100" value="20">
+                    </label>
+                    <label>
+                        Opacidad
+                        <input type="range" id="vAlpha" min="0" max="255" value="150">
+                    </label>
+                    
+                    <div class="spacer"></div>
+                    <button id="btnResewV" class="btn-sew">Volver a coser</button>
+                </div>
+            </details>
+
+            <details>
+                <summary>04. Temas</summary>
+                <div class="control-panel">
+                    <select id="themeSelector" class="minimal-select">
+                        <option value="none">Seleccionar tema...</option>
+                        <option value="classic">Classic Westwood</option>
+                        <option value="punk">Neon Punk</option>
+                        <option value="grayscale">Noir (B&N)</option>
+                        <option value="pastel">Soft Dreams</option>
+                    </select>
+                </div>
+            </details>
+
+            <details>
+                <summary>05. Exportar</summary>
+                <div class="control-panel">
+                    <input type="text" id="designName" placeholder="Nombre del diseño...">
+                    <button id="btnSave" class="btn-black">GUARDAR .JPG</button>
+                </div>
+            </details>
+
+        </aside>
+
+        <div id="canvasWrapper"></div>
+
+    </main>
+
+    <script src="sketch.js"></script>
+</body>
+</html>
